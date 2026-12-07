@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>novel cover collage maker ★</title>
+<style>
+:root {
+  --paper: #fff8f7;
+  --ink: #2c2123;
+  --muted: #867174;
+  --line: #eadad8;
+  --panel: #ffffff;
+  --accent: #573f43;
+  --cell-bg: #d8d5cc;
+  --shell-bg: #f6e7e5;
+  --upload-bg: #fdf2f1;
+  --upload-border: #d7bdb9;
+  --notice-bg: #fdf1ef;
+  --notice-border: #e5ccc8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+header {
+  padding: 24px 34px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: .02em;
+}
+
+.brand small {
+  font: 10px/1.2 ui-sans-serif, system-ui;
+  display: block;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.header-note {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 28px 48px;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+}
+
+aside {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 23px;
+  border-radius: 5px;
+}
+
+h1 {
+  font: normal 29px/1.1 Georgia, serif;
+  margin: 0 0 8px;
+}
+
+.intro {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.section {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin: 0 0 13px;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: #5c4b4e;
+  margin: 12px 0 6px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.color-field-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.color-field-inline span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+input[type=text],
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  padding: 9px 10px;
+  font: 13px inherit;
+  color: var(--ink);
+  border-radius: 3px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 64px;
+  line-height: 1.4;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #b79995;
+}
+
+input[type=color] {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  padding: 4px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.color-field-inline input[type=color] {
+  width: 54px;
+  height: 28px;
+  padding: 2px;
+  flex: none;
+}
+
+input[type=color]:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.color-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #5c4b4e;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-row input[type=checkbox] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+}
+
+.upload {
+  border: 1px dashed var(--upload-border);
+  padding: 15px 12px;
+  text-align: center;
+  background: var(--upload-bg);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5c4b4e;
+}
+
+.upload:hover {
+  border-color: #b7928d;
+}
+
+.upload strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+input[type=file] {
+  display: none;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 8px 0 0;
+}
+
+.btn {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  padding: 10px 14px;
+  font-size: 12px;
+  letter-spacing: .05em;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.btn:hover {
+  opacity: .88;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn.secondary:hover {
+  background: var(--upload-bg);
+}
+
+.btn.full {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions .btn {
+  flex: 1;
+}
+
+.notice-box {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  border: 1px solid var(--notice-border);
+  background: var(--notice-bg);
+  color: #4c3639;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.notice-box.visible {
+  display: block;
+}
+
+.notice-box.error {
+  border-color: #c86d63;
+  background: #fff2f0;
+  color: #842b22;
+}
+
+.preview-wrap {
+  min-width: 0;
+}
+
+.preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 13px;
+}
+
+.preview-label {
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.preview-size {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.poster-shell {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--shell-bg);
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-height: 600px;
+}
+
+.poster {
+  width: min(100%, 570px);
+  aspect-ratio: 4/5;
+  background: #e9e5dc;
+  padding: 5.5% 7.5%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 8px 28px #4a2d3214;
+}
+
+.poster-header {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.poster-header.align-left {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.poster-header.align-center {
+  text-align: center;
+  align-items: center;
+}
+
+.poster-header.align-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.poster-kicker {
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #77766e;
+  margin-bottom: 3.5%;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.poster-title {
+  font-weight: normal;
+  font-size: clamp(27px, 4vw, 47px);
+  line-height: .98;
+  letter-spacing: -.035em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #25251f;
+  font-family: Georgia, serif;
+}
+
+.poster-description {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #69675e;
+  max-width: 90%;
+  margin: 2.5% 0 3.5%;
+  font-family: Georgia, serif;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 5), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--grid-rows, 5), minmax(0, 1fr));
+  gap: 7px;
+  /* Scale the group width around the 78% baseline while preserving aspect ratio and centering */
+  width: calc(78% * var(--grid-scale, 1));
+  aspect-ratio: calc(var(--grid-cols, 5) * 2) / calc(var(--grid-rows, 5) * 3);
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  flex: none;
+  min-height: 0;
+  touch-action: pan-y;
+}
+
+.slot {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--cell-bg);
+  overflow: hidden;
+  outline: 1px solid #00000008;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.slot.filled {
+  cursor: grab;
+  touch-action: none;
+}
+
+.slot.filled.panning {
+  cursor: grabbing;
+}
+
+.slot.empty {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #99968b;
+  font: 10px Georgia, serif;
+}
+
+.slot.empty.transparent-cell {
+  background-color: transparent;
+  outline: 1px dashed #8b897f66;
+}
+
+.slot.swap-selected {
+  outline: 2px solid #25251f;
+  outline-offset: -2px;
+}
+
+.slot.drop-target {
+  outline: 2px dashed #343c32;
+  outline-offset: -2px;
+}
+
+.slot img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.slot .movehint {
+  position: absolute;
+  inset: auto 0 0;
+  background: #25251f99;
+  color: white;
+  text-align: center;
+  font: 8px ui-sans-serif, system-ui;
+  padding: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s;
+}
+
+.slot.filled:hover .movehint {
+  opacity: 1;
+}
+
+.slot .swap-btn {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid #25251f33;
+  border-radius: 2px;
+  background: #f5f2e9e8;
+  color: #25251f;
+  font: 10px/1 ui-sans-serif, system-ui;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity .15s, background-color .15s;
+  z-index: 2;
+}
+
+.slot.filled:hover .swap-btn,
+.slot.swap-selected .swap-btn {
+  opacity: 1;
+}
+
+.slot .swap-btn:hover {
+  background: #25251f;
+  color: #f5f2e9;
+}
+
+.slot:hover {
+  outline: 2px solid #7d8174;
+  outline-offset: -2px;
+}
+
+.poster-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-top: 1px solid #8b897f55;
+  margin-top: auto;
+  padding-top: 2.5%;
+  font-size: 8px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #77756b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.poster-credit {
+  white-space: nowrap;
+}
+
+.status {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 10px;
+  min-height: 16px;
+}
+
+@media(max-width:850px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 18px 14px 30px;
+    gap: 20px;
+  }
+  aside {
+    order: 2;
+  }
+  .preview-wrap {
+    order: 1;
+  }
+  .poster-shell {
+    padding: 12px;
+    min-height: 0;
+  }
+  .poster {
+    width: min(100%, 500px);
+  }
+  header {
+    padding: 17px 18px;
+  }
+  .header-note {
+    display: none;
+  }
+}
+
+@media(max-width:420px) {
+  .book-grid {
+    gap: 4px;
+    /* Keep mobile responsive baseline multiplied by the user's group scale */
+    width: calc(84% * var(--grid-scale, 1));
+  }
+  .poster {
+    padding: 6%;
+  }
+  .poster-title {
+    font-size: 30px;
+  }
+  .poster-description {
+    font-size: 10px;
+  }
+  .slot.empty {
+    font-size: 8px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">꒰১ ໒꒱<small>⸝⸝ a novel collage maker</small></div>
+  <div class="header-note">@norulvrs</div>
+</header>
+
+<main>
+  <aside>
+    <h1>customizations!</h1>
+    <p class="intro"></p>
+
+    <div class="section">
+      <div class="section-title">01 / Your books</div>
+      <label class="upload" for="files">
+        <strong>＋ Add book covers</strong>
+        Choose multiple images at once<br>or drag files onto the grid
+      </label>
+      <input id="files" type="file" accept="image/*" multiple>
+      <p class="hint">
+        Drag directly on a cover to pan/reposition its crop. Drag the <strong>⇄</strong> handle (or click <strong>⇄</strong> then click another slot) to swap covers between slots. Click the image area to replace a cover.
+      </p>
+
+      <label for="imageUrl">Or add a cover from an image URL</label>
+      <div class="actions">
+        <input id="imageUrl" type="text" placeholder="https://example.com/cover.jpg" style="min-width:0">
+        <button class="btn" id="addUrl" type="button">Add</button>
+      </div>
+      <p class="hint">Image URLs must allow browser access (CORS) for PNG export. Direct image links work best.</p>
+
+      <div class="status" id="uploadStatus">0 of 25 covers added</div>
+      <div class="notice-box" id="statusNotice" role="status" aria-live="polite"></div>
+      <button class="btn secondary full" id="clearBooks" type="button">Clear all covers</button>
+    </div>
+
+    <div class="section">
+      <div class="section-title">02 / Poster text &amp; fonts</div>
+
+      <label for="topAlignSelect">Top text alignment (heading, title &amp; description)</label>
+      <select id="topAlignSelect">
+        <option value="left" selected>Left</option>
+        <option value="center">Center</option>
+        <option value="right">Right</option>
+      </select>
+
+      <label for="titleInput">Title</label>
+      <div class="field-row">
+        <input id="titleInput" type="text" maxlength="90" value="title text">
+        <select id="titleFont" aria-label="Title font">
+          <option value="Georgia" selected>Georgia (Serif)</option>
+          <option value="Palatino">Palatino (Serif)</option>
+          <option value="Times">Times New Roman</option>
+          <option value="Inter">Inter / Sans</option>
+          <option value="Helvetica">Helvetica Neue</option>
+          <option value="Courier">Courier (Mono)</option>
+        </select>
+      </div>
+      <div class="color-field-inline">
+        <span>Title color</span>
+        <input id="titleColor" type="color" value="#25251f" aria-label="Title color">
+      </div>
+
+      <label for="descInput">Description</label>
+      <textarea id="descInput" maxlength="220">description text</textarea>
+      <div class="field-row">
+        <select id="descFont" aria-label="Description font">
+          <option value="Georgia" selected>Georgia (Serif)</option>
+          <option value="Palatino">Palatino (Serif)</option>
+          <option value="Times">Times New Roman</option>
+          <option value="Inter">Inter / Sans</option>
+          <option value="Helvetica">Helvetica Neue</option>
+          <option value="Courier">Courier (Mono)</option>
+        </select>
+        <div class="color-field-inline" style="margin-top:0">
+          <span>Color</span>
+          <input id="descColor" type="color" value="#69675e" aria-label="Description color">
+        </div>
+      </div>
+
+      <label for="kickerInput">Small heading</label>
+      <div class="field-row">
+        <input id="kickerInput" type="text" maxlength="50" value="little heading">
+        <select id="kickerFont" aria-label="Small heading font">
+          <option value="Arial" selected>Arial / Sans</option>
+          <option value="Inter">Inter / Sans</option>
+          <option value="Helvetica">Helvetica Neue</option>
+          <option value="Georgia">Georgia (Serif)</option>
+          <option value="Palatino">Palatino (Serif)</option>
+          <option value="Courier">Courier (Mono)</option>
+        </select>
+      </div>
+      <div class="color-field-inline">
+        <span>Small heading color</span>
+        <input id="kickerColor" type="color" value="#77766e" aria-label="Small heading color">
+      </div>
+
+      <label for="footerInput">Footer note</label>
+      <div class="field-row">
+        <input id="footerInput" type="text" maxlength="50" value="footer footer footer">
+        <select id="footerFont" aria-label="Footer font">
+          <option value="Arial" selected>Arial / Sans</option>
+          <option value="Inter">Inter / Sans</option>
+          <option value="Helvetica">Helvetica Neue</option>
+          <option value="Georgia">Georgia (Serif)</option>
+          <option value="Palatino">Palatino (Serif)</option>
+          <option value="Courier">Courier (Mono)</option>
+        </select>
+      </div>
+      <div class="color-field-inline">
+        <span>Footer color (note &amp; credit)</span>
+        <input id="footerColor" type="color" value="#77756b" aria-label="Footer color">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">03 / Grid &amp; appearance</div>
+
+      <label for="gridSize">Grid size</label>
+      <select id="gridSize">
+        <option value="5x5" selected>5 × 5 · 25 covers</option>
+        <option value="5x4">5 × 4 · 20 covers</option>
+        <option value="4x4">4 × 4 · 16 covers</option>
+        <option value="3x3">3 × 3 · 9 covers</option>
+      </select>
+
+      <div class="color-row">
+        <div>
+          <label for="bgColor">Background</label>
+          <input id="bgColor" type="color" value="#FAFAFA">
+        </div>
+        <div>
+          <label for="gapRange">Grid spacing</label>
+          <input id="gapRange" type="range" min="0" max="18" value="7">
+        </div>
+      </div>
+
+      <label for="gridScaleRange">Grid scale (<span id="gridScaleValue">100%</span>)</label>
+      <input id="gridScaleRange" type="range" min="55" max="115" step="1" value="88">
+
+      <div class="color-row">
+        <div>
+          <label for="cellColor">Empty cell color</label>
+          <input id="cellColor" type="color" value="#F5EDED">
+        </div>
+        <div>
+          <label for="fitSelect">Cover fitting</label>
+          <select id="fitSelect">
+            <option value="cover" selected>Fill frame (crop)</option>
+            <option value="contain">Show full cover</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="checkbox-row" for="transparentEmpty">
+        <input id="transparentEmpty" type="checkbox">
+        <span>Transparent empty cells on export &amp; preview</span>
+      </label>
+
+      <label for="titleSize">Title size</label>
+      <input id="titleSize" type="range" min="26" max="58" value="30">
+
+      <label for="ratioSelect">Export size</label>
+      <select id="ratioSelect">
+        <option value="4:5" selected>Portrait · 4:5 (2000 × 2500)</option>
+        <option value="3:4">Portrait · 3:4 (1800 × 2400)</option>
+        <option value="2:3">Portrait · 2:3 (1600 × 2400)</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <div class="section-title">04 / Export</div>
+      <button class="btn full" id="exportBtn" type="button">↓ Export poster as PNG</button>
+      <button class="btn secondary full" id="resetBtn" type="button">Reset poster text &amp; style</button>
+      <p class="hint">Your images stay in this browser session. Nothing is uploaded to a server.</p>
+    </div>
+  </aside>
+
+  <section class="preview-wrap">
+    <div class="preview-top">
+      <div class="preview-label">Live preview</div>
+      <div class="preview-size" id="previewSize">4:5 · portrait</div>
+    </div>
+    <div class="poster-shell">
+      <div class="poster" id="poster">
+        <div class="poster-header align-left" id="posterHeader">
+          <div class="poster-kicker" id="posterKicker">THE READING EDITION · 2026</div>
+          <h2 class="poster-title" id="posterTitle">Books I’ve loved</h2>
+          <p class="poster-description" id="posterDescription">A collection of stories, ideas, and places I’ve visited between the pages.</p>
+        </div>
+        <div class="book-grid" id="bookGrid"></div>
+        <div class="poster-footer">
+          <span id="posterFooter">A PERSONAL READING ARCHIVE</span>
+          <span class="poster-credit" id="posterCredit">cr. norulvrs on tt</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // Font definitions for both CSS preview and Canvas 2D export
+  const FONT_MAP = {
+    Georgia: {
+      css: 'Georgia, "Times New Roman", serif',
+      canvas: 'Georgia, serif'
+    },
+    Palatino: {
+      css: '"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif',
+      canvas: '"Palatino Linotype", "Book Antiqua", Georgia, serif'
+    },
+    Times: {
+      css: '"Times New Roman", Times, Georgia, serif',
+      canvas: '"Times New Roman", Times, serif'
+    },
+    Inter: {
+      css: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      canvas: 'Inter, Arial, sans-serif'
+    },
+    Helvetica: {
+      css: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+      canvas: '"Helvetica Neue", Helvetica, Arial, sans-serif'
+    },
+    Courier: {
+      css: '"Courier New", Courier, monospace',
+      canvas: '"Courier New", Courier, monospace'
+    },
+    Arial: {
+      css: 'Arial, Helvetica, sans-serif',
+      canvas: 'Arial, sans-serif'
+    }
+  };
+
+  let cols = 5;
+  let rows = 5;
+  let slots = Array(25).fill(null);
+  let draggedSlotIndex = null;
+  let swapSelectedIndex = null;
+  let activePan = null;
+
+  const grid = $('bookGrid');
+  const maxSlots = () => cols * rows;
+
+  const revoke = item => {
+    if (item && item.owned && item.url) {
+      URL.revokeObjectURL(item.url);
+    }
+  };
+
+  function setStatus(text) {
+    $('uploadStatus').textContent = text;
+  }
+
+  function showNotice(message, isError = false) {
+    const box = $('statusNotice');
+    box.textContent = message;
+    box.classList.toggle('error', Boolean(isError));
+    box.classList.add('visible');
+  }
+
+  function clearNotice() {
+    const box = $('statusNotice');
+    box.textContent = '';
+    box.classList.remove('visible', 'error');
+  }
+
+  function parseGridSpec(spec) {
+    const parts = String(spec).split('x').map(Number);
+    const nextCols = Number.isFinite(parts[0]) && parts[0] > 0 ? parts[0] : 5;
+    const nextRows = Number.isFinite(parts[1]) && parts[1] > 0 ? parts[1] : nextCols;
+    return { nextCols, nextRows };
+  }
+
+  function applyGridDimensions() {
+    grid.style.setProperty('--grid-cols', cols);
+    grid.style.setProperty('--grid-rows', rows);
+    grid.style.aspectRatio = `${cols * 2} / ${rows * 3}`;
+  }
+
+  function setGridDimensions(nextCols, nextRows) {
+    const old = slots;
+    const nextTotal = nextCols * nextRows;
+    cols = nextCols;
+    rows = nextRows;
+    slots = Array(nextTotal).fill(null);
+
+    // Preserve covers up to the new total slot count and revoke any trimmed object URLs
+    old.slice(0, nextTotal).forEach((v, i) => {
+      slots[i] = v;
+    });
+    old.slice(nextTotal).forEach(revoke);
+
+    if (swapSelectedIndex !== null && swapSelectedIndex >= nextTotal) {
+      swapSelectedIndex = null;
+    }
+
+    applyGridDimensions();
+    renderGrid();
+    update();
+  }
+
+  function swapSlots(fromIdx, toIdx) {
+    if (fromIdx === toIdx) return;
+    if (fromIdx < 0 || toIdx < 0 || fromIdx >= maxSlots() || toIdx >= maxSlots()) return;
+    [slots[fromIdx], slots[toIdx]] = [slots[toIdx], slots[fromIdx]];
+    swapSelectedIndex = null;
+    renderGrid();
+  }
+
+  function renderGrid() {
+    grid.innerHTML = '';
+    applyGridDimensions();
+
+    const isTransparent = $('transparentEmpty').checked;
+    const cellColor = $('cellColor').value;
+    grid.style.setProperty('--cell-bg', isTransparent ? 'transparent' : cellColor);
+
+    slots.forEach((item, i) => {
+      const slot = document.createElement('div');
+      slot.className = 'slot ' + (item ? 'filled' : 'empty');
+      if (!item && isTransparent) {
+        slot.classList.add('transparent-cell');
+      }
+      if (swapSelectedIndex === i) {
+        slot.classList.add('swap-selected');
+      }
+      slot.dataset.index = String(i);
+
+      if (item) {
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = item.name || `Book cover ${i + 1}`;
+        img.style.objectPosition = `${item.x ?? 50}% ${item.y ?? 50}%`;
+        img.style.objectFit = $('fitSelect').value;
+        slot.appendChild(img);
+
+        // Explicit drag/swap handle so panning on the image never accidentally triggers a grid swap
+        const swapBtn = document.createElement('button');
+        swapBtn.type = 'button';
+        swapBtn.className = 'swap-btn';
+        swapBtn.title = 'Drag to another slot or click to select for swapping';
+        swapBtn.setAttribute('aria-label', `Move or swap cover ${i + 1}`);
+        swapBtn.textContent = '⇄';
+        swapBtn.draggable = true;
+
+        swapBtn.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+        });
+
+        swapBtn.addEventListener('dragstart', e => {
+          e.stopPropagation();
+          draggedSlotIndex = i;
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', String(i));
+          }
+        });
+
+        swapBtn.addEventListener('dragend', () => {
+          draggedSlotIndex = null;
+          document.querySelectorAll('.slot.drop-target').forEach(el => el.classList.remove('drop-target'));
+        });
+
+        swapBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          if (swapSelectedIndex === null) {
+            swapSelectedIndex = i;
+            clearNotice();
+            showNotice(`Selected slot ${i + 1}. Click any other slot to move or swap this cover.`);
+            renderGrid();
+          } else if (swapSelectedIndex === i) {
+            swapSelectedIndex = null;
+            clearNotice();
+            renderGrid();
+          } else {
+            const source = swapSelectedIndex;
+            swapSlots(source, i);
+            clearNotice();
+          }
+        });
+
+        slot.appendChild(swapBtn);
+
+        const hint = document.createElement('span');
+        hint.className = 'movehint';
+        hint.textContent = 'Drag to crop · ⇄ to move';
+        slot.appendChild(hint);
+
+        // Pointer dragging directly on the cover repositions its crop smoothly on mouse & trackpad
+        let didPan = false;
+        slot.addEventListener('pointerdown', e => {
+          if (e.button !== 0) return;
+          if (e.target && e.target.closest('.swap-btn')) return;
+
+          didPan = false;
+          slot.classList.add('panning');
+          activePan = {
+            index: i,
+            pointerId: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            origX: item.x ?? 50,
+            origY: item.y ?? 50
+          };
+          try {
+            slot.setPointerCapture(e.pointerId);
+          } catch (_) {
+            // Ignore if capture is unsupported by browser for synthetic event
+          }
+        });
+
+        slot.addEventListener('pointermove', e => {
+          if (!activePan || activePan.pointerId !== e.pointerId || activePan.index !== i) return;
+          const dx = e.clientX - activePan.startX;
+          const dy = e.clientY - activePan.startY;
+          if (Math.abs(dx) + Math.abs(dy) > 2) {
+            didPan = true;
+          }
+          if (didPan) {
+            const width = Math.max(slot.clientWidth, 1);
+            const height = Math.max(slot.clientHeight, 1);
+            item.x = Math.max(0, Math.min(100, activePan.origX - (dx / width) * 100));
+            item.y = Math.max(0, Math.min(100, activePan.origY - (dy / height) * 100));
+            img.style.objectPosition = `${item.x}% ${item.y}%`;
+          }
+        });
+
+        const finishPan = e => {
+          if (!activePan || activePan.pointerId !== e.pointerId || activePan.index !== i) return;
+          slot.classList.remove('panning');
+          activePan = null;
+          if (didPan) {
+            slot.dataset.justPanned = '1';
+            setTimeout(() => {
+              delete slot.dataset.justPanned;
+            }, 120);
+          }
+        };
+
+        slot.addEventListener('pointerup', finishPan);
+        slot.addEventListener('pointercancel', finishPan);
+
+        slot.addEventListener('click', () => {
+          if (slot.dataset.justPanned === '1') return;
+          if (swapSelectedIndex !== null && swapSelectedIndex !== i) {
+            const source = swapSelectedIndex;
+            swapSlots(source, i);
+            clearNotice();
+            return;
+          }
+          $('files').dataset.replace = String(i);
+          $('files').click();
+        });
+      } else {
+        slot.textContent = '+';
+        slot.addEventListener('click', () => {
+          if (swapSelectedIndex !== null) {
+            const source = swapSelectedIndex;
+            swapSlots(source, i);
+            clearNotice();
+            return;
+          }
+          $('files').dataset.replace = String(i);
+          $('files').click();
+        });
+      }
+
+      slot.addEventListener('dragover', e => {
+        e.preventDefault();
+        slot.classList.add('drop-target');
+      });
+
+      slot.addEventListener('dragleave', () => {
+        slot.classList.remove('drop-target');
+      });
+
+      slot.addEventListener('drop', e => {
+        e.preventDefault();
+        slot.classList.remove('drop-target');
+        const incoming = [...(e.dataTransfer?.files || [])].filter(f => f.type.startsWith('image/'));
+        if (incoming.length) {
+          uploadFiles(incoming, i);
+          return;
+        }
+        const fromData = e.dataTransfer?.getData('text/plain');
+        const sourceIndex = draggedSlotIndex !== null ? draggedSlotIndex : (fromData !== '' && fromData !== undefined ? Number(fromData) : null);
+        if (sourceIndex !== null && Number.isInteger(sourceIndex) && sourceIndex !== i) {
+          swapSlots(sourceIndex, i);
+          draggedSlotIndex = null;
+          clearNotice();
+        }
+      });
+
+      grid.appendChild(slot);
+    });
+
+    setStatus(`${slots.filter(Boolean).length} of ${maxSlots()} covers added`);
+  }
+
+  function uploadFiles(fileList, replaceAt) {
+    clearNotice();
+    const files = [...fileList].filter(f => f.type.startsWith('image/'));
+    let index = Number.isInteger(replaceAt)
+      ? replaceAt
+      : ($('files').dataset.replace !== undefined ? Number($('files').dataset.replace) : slots.findIndex(x => !x));
+    delete $('files').dataset.replace;
+    if (index < 0) index = maxSlots();
+
+    let added = 0;
+    files.forEach(file => {
+      if (index >= maxSlots()) return;
+      revoke(slots[index]);
+      slots[index] = {
+        url: URL.createObjectURL(file),
+        name: file.name,
+        x: 50,
+        y: 50,
+        owned: true
+      };
+      index++;
+      added++;
+    });
+
+    $('files').value = '';
+    renderGrid();
+    if (files.length > added) {
+      setStatus(`Added ${added}; grid is full (${maxSlots()} maximum)`);
+    }
+  }
+
+  $('files').addEventListener('change', e => uploadFiles(e.target.files));
+
+  $('clearBooks').addEventListener('click', () => {
+    clearNotice();
+    swapSelectedIndex = null;
+    slots.forEach(revoke);
+    slots = Array(maxSlots()).fill(null);
+    renderGrid();
+  });
+
+  $('gridSize').addEventListener('change', e => {
+    clearNotice();
+    const { nextCols, nextRows } = parseGridSpec(e.target.value);
+    setGridDimensions(nextCols, nextRows);
+  });
+
+  $('addUrl').addEventListener('click', async () => {
+    clearNotice();
+    const url = $('imageUrl').value.trim();
+    if (!url) {
+      showNotice('Paste an image URL first.', true);
+      return;
+    }
+    const index = slots.findIndex(x => !x);
+    if (index < 0) {
+      showNotice(`Grid is full (${maxSlots()} covers).`, true);
+      return;
+    }
+    setStatus('Loading image URL…');
+    try {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = () => reject(new Error('Could not load image. Check the URL and whether it allows cross-origin access (CORS).'));
+        img.src = url;
+      });
+      revoke(slots[index]);
+      slots[index] = {
+        url,
+        name: url.split('/').pop().split('?')[0] || 'Image URL',
+        x: 50,
+        y: 50,
+        owned: false,
+        crossOrigin: true
+      };
+      renderGrid();
+      $('imageUrl').value = '';
+    } catch (err) {
+      setStatus(`${slots.filter(Boolean).length} of ${maxSlots()} covers added`);
+      showNotice(err.message, true);
+    }
+  });
+
+  function getFontConfig(selectId, fallbackKey = 'Georgia') {
+    const key = $(selectId)?.value || fallbackKey;
+    return FONT_MAP[key] || FONT_MAP[fallbackKey];
+  }
+
+  function update() {
+    const titleFont = getFontConfig('titleFont', 'Georgia');
+    const descFont = getFontConfig('descFont', 'Georgia');
+    const kickerFont = getFontConfig('kickerFont', 'Arial');
+    const footerFont = getFontConfig('footerFont', 'Arial');
+
+    const topAlign = $('topAlignSelect').value;
+    const posterHeader = $('posterHeader');
+    posterHeader.classList.remove('align-left', 'align-center', 'align-right');
+    posterHeader.classList.add(`align-${topAlign}`);
+
+    const titleColor = $('titleColor').value;
+    const descColor = $('descColor').value;
+    const kickerColor = $('kickerColor').value;
+    const footerColor = $('footerColor').value;
+
+    $('posterTitle').textContent = $('titleInput').value;
+    $('posterDescription').textContent = $('descInput').value;
+    $('posterKicker').textContent = $('kickerInput').value;
+    $('posterFooter').textContent = $('footerInput').value;
+    $('posterCredit').textContent = 'cr. norulvrs on tt';
+
+    $('posterTitle').style.fontFamily = titleFont.css;
+    $('posterDescription').style.fontFamily = descFont.css;
+    $('posterKicker').style.fontFamily = kickerFont.css;
+    $('posterFooter').style.fontFamily = footerFont.css;
+    $('posterCredit').style.fontFamily = footerFont.css;
+
+    $('posterTitle').style.color = titleColor;
+    $('posterDescription').style.color = descColor;
+    $('posterKicker').style.color = kickerColor;
+    $('posterFooter').style.color = footerColor;
+    $('posterCredit').style.color = footerColor;
+
+    $('poster').style.background = $('bgColor').value;
+    $('bookGrid').style.gap = $('gapRange').value + 'px';
+
+    // Apply group scale slider (55%–115%) to both the CSS variable and read-out label
+    const scalePct = Number($('gridScaleRange').value) || 100;
+    const gridScaleFactor = scalePct / 100;
+    $('gridScaleValue').textContent = `${scalePct}%`;
+    $('bookGrid').style.setProperty('--grid-scale', String(gridScaleFactor));
+
+    $('posterTitle').style.fontSize = $('titleSize').value + 'px';
+
+    const transparentEmpty = $('transparentEmpty').checked;
+    $('cellColor').disabled = transparentEmpty;
+    grid.style.setProperty('--cell-bg', transparentEmpty ? 'transparent' : $('cellColor').value);
+
+    document.querySelectorAll('.slot.empty').forEach(slot => {
+      slot.classList.toggle('transparent-cell', transparentEmpty);
+    });
+
+    document.querySelectorAll('.slot img').forEach(img => {
+      img.style.objectFit = $('fitSelect').value;
+    });
+
+    const ratio = $('ratioSelect').value;
+    $('poster').style.aspectRatio = ratio.replace(':', ' / ');
+    $('previewSize').textContent = `${ratio} · portrait (${cols}×${rows})`;
+  }
+
+  [
+    'topAlignSelect',
+    'titleInput',
+    'descInput',
+    'kickerInput',
+    'footerInput',
+    'titleFont',
+    'descFont',
+    'kickerFont',
+    'footerFont',
+    'titleColor',
+    'descColor',
+    'kickerColor',
+    'footerColor',
+    'bgColor',
+    'gapRange',
+    'gridScaleRange',
+    'cellColor',
+    'transparentEmpty',
+    'fitSelect',
+    'titleSize',
+    'ratioSelect'
+  ].forEach(id => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    clearNotice();
+    swapSelectedIndex = null;
+    $('topAlignSelect').value = 'left';
+    $('titleInput').value = 'Books I’ve loved';
+    $('descInput').value = 'A collection of stories, ideas, and places I’ve visited between the pages.';
+    $('kickerInput').value = 'THE READING EDITION · 2026';
+    $('footerInput').value = 'A PERSONAL READING ARCHIVE';
+    $('titleFont').value = 'Georgia';
+    $('descFont').value = 'Georgia';
+    $('kickerFont').value = 'Arial';
+    $('footerFont').value = 'Arial';
+    $('titleColor').value = '#25251f';
+    $('descColor').value = '#69675e';
+    $('kickerColor').value = '#77766e';
+    $('footerColor').value = '#77756b';
+    $('bgColor').value = '#e9e5dc';
+    $('gapRange').value = '7';
+    $('gridScaleRange').value = '100';
+    $('cellColor').value = '#d8d5cc';
+    $('transparentEmpty').checked = false;
+    $('fitSelect').value = 'cover';
+    $('titleSize').value = '47';
+    $('ratioSelect').value = '4:5';
+    $('gridSize').value = '5x5';
+    setGridDimensions(5, 5);
+    update();
+  });
+
+  // Global file drop support makes dropping from Finder/Desktop work anywhere on the window
+  window.addEventListener('dragover', e => {
+    if ([...((e.dataTransfer && e.dataTransfer.types) || [])].includes('Files')) {
+      e.preventDefault();
+    }
+  });
+
+  window.addEventListener('drop', e => {
+    const files = [...(e.dataTransfer?.files || [])].filter(f => f.type.startsWith('image/'));
+    if (files.length) {
+      e.preventDefault();
+      const first = slots.findIndex(x => !x);
+      uploadFiles(files, first < 0 ? maxSlots() : first);
+    }
+  });
+
+  function drawCover(ctx, img, x, y, w, h, fit, posX = 50, posY = 50, emptyFill = null) {
+    const iw = img.naturalWidth || 1;
+    const ih = img.naturalHeight || 1;
+    if (fit === 'contain') {
+      const sc = Math.min(w / iw, h / ih);
+      const dw = iw * sc;
+      const dh = ih * sc;
+      if (emptyFill) {
+        ctx.fillStyle = emptyFill;
+        ctx.fillRect(x, y, w, h);
+      }
+      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    } else {
+      const scale = Math.max(w / iw, h / ih);
+      const sw = w / scale;
+      const sh = h / scale;
+      const sx = (iw - sw) * (posX / 100);
+      const sy = (ih - sh) * (posY / 100);
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+  }
+
+  async function exportPoster() {
+    clearNotice();
+    const btn = $('exportBtn');
+    btn.disabled = true;
+    btn.textContent = 'Preparing PNG…';
+
+    try {
+      const ratio = $('ratioSelect').value.split(':').map(Number);
+      const W = ratio[0] === 4 ? 2000 : ratio[0] === 3 ? 1800 : 1600;
+      const H = Math.round(W * ratio[1] / ratio[0]);
+      const scale = W / 570;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const c = canvas.getContext('2d');
+
+      c.fillStyle = $('bgColor').value;
+      c.fillRect(0, 0, W, H);
+
+      const titleFont = getFontConfig('titleFont', 'Georgia').canvas;
+      const descFont = getFontConfig('descFont', 'Georgia').canvas;
+      const kickerFont = getFontConfig('kickerFont', 'Arial').canvas;
+      const footerFont = getFontConfig('footerFont', 'Arial').canvas;
+
+      const topAlign = $('topAlignSelect').value;
+      const titleColor = $('titleColor').value;
+      const descColor = $('descColor').value;
+      const kickerColor = $('kickerColor').value;
+      const footerColor = $('footerColor').value;
+
+      const padX = W * 0.075;
+      const padY = H * 0.055;
+      const contentW = W - padX * 2;
+      const anchorX = topAlign === 'center' ? W / 2 : (topAlign === 'right' ? W - padX : padX);
+
+      let y = padY;
+      c.fillStyle = kickerColor;
+      c.textBaseline = 'top';
+      c.textAlign = topAlign;
+      c.font = `${Math.round(9 * scale)}px ${kickerFont}`;
+      c.fillText($('kickerInput').value.toUpperCase(), anchorX, y);
+      y += Math.round(25 * scale);
+
+      const title = $('titleInput').value;
+      const titlePx = Number($('titleSize').value) * scale;
+      c.fillStyle = titleColor;
+      c.font = `normal ${Math.round(titlePx)}px ${titleFont}`;
+
+      const lines = [];
+      let line = '';
+      title.split(/\s+/).filter(Boolean).forEach(word => {
+        const test = line ? `${line} ${word}` : word;
+        if (c.measureText(test).width > contentW && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      });
+      if (line) lines.push(line);
+
+      const titleLineH = titlePx * 0.98;
+      lines.forEach((ln, idx) => c.fillText(ln, anchorX, y + idx * titleLineH));
+      y += lines.length * titleLineH + Math.round(15 * scale);
+
+      c.fillStyle = descColor;
+      c.font = `${Math.round(12 * scale)}px ${descFont}`;
+      const descMaxW = contentW * 0.9;
+      const descWords = $('descInput').value.split(/\s+/).filter(Boolean);
+      const descLines = [];
+      line = '';
+      descWords.forEach(word => {
+        const test = line ? `${line} ${word}` : word;
+        if (c.measureText(test).width > descMaxW && line) {
+          descLines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      });
+      if (line) descLines.push(line);
+
+      descLines.forEach((ln, idx) => c.fillText(ln, anchorX, y + idx * 14 * scale));
+      c.textAlign = 'left';
+      y += descLines.length * 14 * scale + Math.round(17 * scale);
+
+      const footerH = 25 * scale;
+      const gridBottom = H - padY - footerH;
+      const gap = Number($('gapRange').value) * scale;
+      const gridScaleFactor = (Number($('gridScaleRange').value) || 100) / 100;
+      const availW = contentW * 0.78 * gridScaleFactor;
+      const availH = Math.max(60 * scale, (gridBottom - y) * gridScaleFactor);
+
+      // Each book cover cell has a 2:3 aspect ratio, so a cols x rows grid has aspect (cols * 2) / (rows * 3)
+      const gridAspect = (cols * 2) / (rows * 3);
+      let gridW = availW;
+      let gridH = gridW / gridAspect;
+      if (gridH > availH) {
+        gridH = availH;
+        gridW = gridH * gridAspect;
+      }
+
+      const cellW = (gridW - gap * (cols - 1)) / cols;
+      const cellH = (gridH - gap * (rows - 1)) / rows;
+      const gx = (W - gridW) / 2;
+
+      const isTransparentEmpty = $('transparentEmpty').checked;
+      const cellFill = isTransparentEmpty ? null : $('cellColor').value;
+
+      const total = maxSlots();
+      for (let i = 0; i < total; i++) {
+        const colIdx = i % cols;
+        const rowIdx = Math.floor(i / cols);
+        const x = gx + colIdx * (cellW + gap);
+        const cy = y + rowIdx * (cellH + gap);
+
+        if (cellFill) {
+          c.fillStyle = cellFill;
+          c.fillRect(x, cy, cellW, cellH);
+        }
+
+        if (slots[i]) {
+          const img = new Image();
+          if (slots[i].crossOrigin) img.crossOrigin = 'anonymous';
+          img.src = slots[i].url;
+          await img.decode();
+          drawCover(c, img, x, cy, cellW, cellH, $('fitSelect').value, slots[i].x ?? 50, slots[i].y ?? 50, cellFill);
+        }
+      }
+
+      const fy = H - padY - footerH + 4 * scale;
+      c.strokeStyle = '#8b897f88';
+      c.lineWidth = Math.max(1, scale);
+      c.beginPath();
+      c.moveTo(padX, fy);
+      c.lineTo(W - padX, fy);
+      c.stroke();
+
+      c.fillStyle = footerColor;
+      c.font = `${Math.round(8 * scale)}px ${footerFont}`;
+      c.textBaseline = 'top';
+      c.fillText($('footerInput').value.toUpperCase(), padX, fy + 8 * scale);
+
+      c.textAlign = 'right';
+      c.fillText('cr. norulvrs on tt', W - padX, fy + 8 * scale);
+      c.textAlign = 'left';
+
+      const link = document.createElement('a');
+      link.download = 'my-reading-collage.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (err) {
+      console.error(err);
+      showNotice(
+        'Could not export PNG. For image URLs, the image host must allow cross-origin access (CORS). Try a direct image URL or upload the image file directly.',
+        true
+      );
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '↓ Export poster as PNG';
+    }
+  }
+
+  $('exportBtn').addEventListener('click', exportPoster);
+
+  setGridDimensions(5, 5);
+})();
+</script>
+</body>
+</html>
